@@ -5,6 +5,20 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 
 ---
 
+## [Não lançado]
+
+### Adicionado
+- **Elementos pré-textuais completos (NBR 14724)** em `tcc`, `dissertacao` e `tese`, seguindo o modelo de TCC da CDN/UFPB no Overleaf:
+  - capa (`\imprimircapa`) e folha de rosto (`\imprimirfolhaderosto*`) geradas a partir dos metadados do abnTeX2 (`\titulo`, `\autor`, `\orientador`, `\instituicao`, `\preambulo`, `\local`, `\data`), sem a capa montada à mão em `\titulo{}`;
+  - ficha catalográfica (marcador para o PDF da Biblioteca da UFPB), errata comentada, folha de aprovação com banca configurável (`\examinadorA`, ...), dedicatória, agradecimentos e epígrafe;
+  - Lista de quadros (ambiente `quadro`, com exemplo no texto), Lista de abreviaturas e siglas (`siglas`), Lista de símbolos (`simbolos`) e **Sumário** (`\tableofcontents*`).
+- **Sumário, listas e siglas** em `livro`, `projeto` e `relatorio`.
+- Anexo de exemplo (`anexosenv`) em `tcc`, `dissertacao` e `tese`.
+
+### Alterado
+- Pós-textuais na ordem da NBR 14724 (referências, apêndices, anexos, índice), com `\postextual`, `apendicesenv` e `anexosenv` no lugar de `\appendix` + `\part*`.
+- Links do PDF em preto (`\hypersetup`), sem as caixas coloridas do hyperref.
+
 ## [2.1.1] — 2026-08-18
 
 ### Corrigido

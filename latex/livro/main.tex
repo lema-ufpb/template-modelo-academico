@@ -30,6 +30,8 @@
 \usepackage{url}
 \usepackage[alf]{abntex2cite}
 \usepackage{hyperref}
+% Links clicáveis no PDF, mas impressos em preto (sem caixas coloridas)
+\hypersetup{colorlinks=true, linkcolor=black, citecolor=black, filecolor=black, urlcolor=black}
 \usepackage{csquotes}
 
 \newenvironment{dica}{%
@@ -96,9 +98,6 @@
 
 \graphicspath{{figuras/}}
 
-\renewcommand{\appendixname}{Apêndice}
-\renewcommand{\appendixtocname}{Apêndices}
-\renewcommand{\appendixpagename}{Apêndices}
 
 \titulo{\Large \textbf{Introdução à Ciência de Dados: Uma Abordagem Prática com Python}
 }
@@ -132,13 +131,27 @@
 \end{otherlanguage*}
 \newpage
 
+% ============================================================
+% LISTAS E SUMÁRIO
+% ============================================================
 \pdfbookmark[0]{\listfigurename}{lof}
 \listoffigures*
-\newpage
+\cleardoublepage
 
 \pdfbookmark[0]{\listtablename}{lot}
 \listoftables*
-\newpage
+\cleardoublepage
+
+% Lista de abreviaturas e siglas (opcional), em ordem alfabética
+\begin{siglas}
+    \item[EDA] Análise exploratória de dados (\textit{Exploratory Data Analysis})
+    \item[ROC] Característica de operação do receptor (\textit{Receiver Operating Characteristic})
+\end{siglas}
+
+% Sumário (obrigatório) -- último elemento pré-textual
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents*
+\cleardoublepage
 
 % ============================================================
 \textual
@@ -457,20 +470,16 @@ Crie um gráfico de dispersão (\texttt{scatterplot}) relacionando duas variáve
 \end{exercicio}
 
 % ============================================================
-% ÍNDICE REMISSIVO
+% PÓS-TEXTUAIS: referências, apêndices e índice
 % ============================================================
-\newpage
-\phantomsection
-\addcontentsline{toc}{chapter}{\indexname}
-\printindex
+\postextual
 
-% ============================================================
-% APÊNDICES
-% ============================================================
-\newpage
-\appendix
-\part*{Apêndices}
-\addcontentsline{toc}{chapter}{Apêndices}
+\bibliographystyle{abntex2-alf}
+\bibliography{referencias}
+
+\begin{apendicesenv}
+\partapendices
+
 
 \chapter{Respostas dos Exercícios Selecionados}
 
@@ -502,11 +511,11 @@ Para reproduzir os exemplos deste livro, siga os passos:
 
 A Figura~\ref{fig:importancia} do Capítulo~\ref{fig:importancia} foi gerada com o código disponível no repositório.
 
-% ============================================================
-% REFERÊNCIAS
-% ============================================================
-\newpage
-\bibliographystyle{abntex2-alf}
-\bibliography{referencias}
+\end{apendicesenv}
+
+\phantompart
+\phantomsection
+\addcontentsline{toc}{chapter}{\indexname}
+\printindex
 
 \end{document}

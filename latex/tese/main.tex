@@ -23,6 +23,21 @@
 \usepackage{epstopdf}
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage{subcaption}
+% ------------------------------------------------------------
+% Quadros (ABNT/IBGE): quadros trazem informação textual e têm
+% lista própria, separada da Lista de Tabelas.
+% ------------------------------------------------------------
+\newcommand{\quadroname}{Quadro}
+\newcommand{\listofquadrosname}{Lista de quadros}
+\newfloat[chapter]{quadro}{loq}{\quadroname}
+\newlistof{listofquadros}{loq}{\listofquadrosname}
+\newlistentry{quadro}{loq}{0}
+\counterwithout{quadro}{chapter}
+\renewcommand{\cftquadroname}{\quadroname\space}
+\renewcommand*{\cftquadroaftersnum}{\hfill--\hfill}
+\setfloatlocations{quadro}{hbtp}
+% (definido antes do pacote float, que redefine \newfloat)
+
 \usepackage{float}
 \usepackage{amsmath}
 \usepackage{amssymb}
@@ -33,6 +48,8 @@
 \usepackage{url}
 \usepackage[alf]{abntex2cite}
 \usepackage{hyperref}
+% Links clicáveis no PDF, mas impressos em preto (sem caixas coloridas)
+\hypersetup{colorlinks=true, linkcolor=black, citecolor=black, filecolor=black, urlcolor=black}
 \usepackage{csquotes}
 
 % Ambiente para dicas pedagógicas
@@ -91,45 +108,168 @@
 
 \graphicspath{{figuras/}}
 
-\renewcommand{\appendixname}{Apêndice}
-\renewcommand{\appendixtocname}{Apêndices}
-\renewcommand{\appendixpagename}{Apêndices}
-
-\titulo{%
-    \vspace*{-3.5cm}
-    \begin{minipage}{0.15\textwidth}
-        \centering
-        \includegraphics[width=\linewidth]{brasao_ufpb.png}
-    \end{minipage}%
-    \begin{minipage}{0.7\textwidth}
-        \centering
-        \normalsize
-        \textbf{UNIVERSIDADE FEDERAL DA PARAÍBA -- UFPB} \\
-        \textbf{CENTRO DE CIÊNCIAS SOCIAIS APLICADAS -- CCSA} \\
-        \textbf{PROGRAMA DE PÓS-GRADUAÇÃO EM CIÊNCIA DE DADOS}
-    \end{minipage}%
-    \begin{minipage}{0.15\textwidth}
-        \vspace{0pt}
-    \end{minipage}
-    \vspace{2cm}
-    \Large \textbf{Modelos Preditivos e Explicabilidade em Machine Learning: Uma Abordagem Integrada para Previsão de Churn com Dados Desbalanceados do Setor de Telecomunicações Brasileiro}
+% ------------------------------------------------------------
+% Capa (modelo CDN/LEMA -- UFPB): brasão, instituição, autor,
+% título, local e ano, na ordem da NBR 14724.
+% ------------------------------------------------------------
+\renewcommand{\imprimircapa}{%
+    \begin{capa}%
+        \center
+        \includegraphics[width=2.2cm]{brasao_ufpb.png}\par
+        \vspace{0.5cm}
+        {\ABNTEXchapterfont\large\SingleSpacing\imprimirinstituicao\par}
+        \vfill
+        {\ABNTEXchapterfont\large\imprimirautor\par}
+        \vfill
+        \begin{center}
+            \ABNTEXchapterfont\bfseries\LARGE\SingleSpacing\imprimirtitulo
+        \end{center}
+        \vfill
+        \large\imprimirlocal\par
+        \large\imprimirdata
+        \vspace*{1cm}
+    \end{capa}
 }
 
-\autor{
-    \textbf{Nome do Doutorando(a)} \\
-    \small \texttt{email.do.doutorando@academico.ufpb.br} \\
-    \vspace{0.5cm} \\
-    Orientador: Prof. Dr. Nome do Orientador(a) \\
-    \small \texttt{email.do.orientador@ufpb.br}
-}
+% ============================================================
+% METADADOS (usados pela capa, folha de rosto e folha de aprovação)
+% ============================================================
+\titulo{Modelos Preditivos e Explicabilidade em Machine Learning: Uma Abordagem Integrada para Previsão de Churn com Dados Desbalanceados do Setor de Telecomunicações Brasileiro}
+\autor{Nome do Doutorando(a)}
+\orientador{Prof. Dr. Nome do Orientador(a)}
+% \coorientador{Prof. Dr. Nome do Coorientador(a)}  % opcional
+\instituicao{Universidade Federal da Paraíba -- UFPB \par Centro de Ciências Sociais Aplicadas -- CCSA \par Programa de Pós-Graduação em Ciência de Dados}
+\tipotrabalho{Tese (Doutorado)}
+\preambulo{Tese apresentada ao Programa de Pós-Graduação em Ciência de Dados do Centro de Ciências Sociais Aplicadas da Universidade Federal da Paraíba, como requisito parcial para obtenção do título de Doutor em Ciência de Dados.}
+\local{João Pessoa -- PB}
+\data{\the\year}
 
-\data{\today}
+% Banca examinadora e data da defesa (folha de aprovação)
+\newcommand{\dataDefesa}{01 de janeiro de \the\year}
+\newcommand{\examinadorA}{Prof. Dr. Nome do Examinador(a)}  % Examinador(a) interno(a)
+\newcommand{\examinadorB}{Prof. Dr. Nome do Examinador(a)}  % Examinador(a) interno(a)
+\newcommand{\examinadorC}{Prof. Dr. Nome do Examinador(a)}  % Examinador(a) externo(a)
+\newcommand{\examinadorD}{Prof. Dr. Nome do Examinador(a)}  % Examinador(a) externo(a)
+
 
 \begin{document}
 
 \pretextual
-\maketitle
-\newpage
+
+% ------------------------------------------------------------
+% CAPA (obrigatória)
+% ------------------------------------------------------------
+\imprimircapa
+
+% ------------------------------------------------------------
+% FOLHA DE ROSTO (obrigatória). A versão com * reserva o verso
+% para a ficha catalográfica.
+% ------------------------------------------------------------
+\imprimirfolhaderosto*
+
+% ------------------------------------------------------------
+% FICHA CATALOGRÁFICA (obrigatória na versão final)
+% É elaborada pela Biblioteca da UFPB após a defesa. Substitua o
+% conteúdo abaixo pelo PDF recebido, por exemplo:
+%   \usepackage{pdfpages}  (no preâmbulo)
+%   \includepdf{ficha_catalografica.pdf}
+% ------------------------------------------------------------
+\begin{fichacatalografica}
+    \sffamily
+    \vspace*{\fill}
+    \begin{center}
+    \fbox{\begin{minipage}[c][8cm]{13.5cm}
+        \small
+        \imprimirautor \\
+        \hspace{0.5cm} \imprimirtitulo~/ \imprimirautor. -- \imprimirlocal, \imprimirdata. \\
+        \hspace{0.5cm} XX f. : il.
+
+        \vspace{0.5cm}
+        \hspace{0.5cm} Orientador: \imprimirorientador \\
+        \hspace{0.5cm} \imprimirtipotrabalho~-- \imprimirinstituicao
+
+        \vspace{0.5cm}
+        \hspace{0.5cm} 1. Palavra-chave. 2. Palavra-chave. I. Orientador. II. Universidade Federal da Paraíba. III. Título.
+    \end{minipage}}
+    \end{center}
+\end{fichacatalografica}
+
+% ------------------------------------------------------------
+% ERRATA (opcional; só se houver erros após a impressão)
+% ------------------------------------------------------------
+% \begin{errata}
+% Elemento opcional da \citeonline[4.2.1.2]{NBR14724:2011}.
+% \end{errata}
+
+% ------------------------------------------------------------
+% FOLHA DE APROVAÇÃO (obrigatória). Na versão final, substitua
+% pela folha assinada digitalizada (\includepdf).
+% ------------------------------------------------------------
+\begin{folhadeaprovacao}
+    \begin{center}
+        {\ABNTEXchapterfont\large\imprimirautor}
+
+        \vspace*{\fill}\vspace*{\fill}
+        \begin{center}
+            \ABNTEXchapterfont\bfseries\Large\imprimirtitulo
+        \end{center}
+        \vspace*{\fill}
+
+        \hspace{.45\textwidth}
+        \begin{minipage}{.5\textwidth}
+            \imprimirpreambulo
+        \end{minipage}%
+        \vspace*{\fill}
+    \end{center}
+
+    Trabalho aprovado. \imprimirlocal, \dataDefesa.
+
+    \assinatura{\textbf{\imprimirorientador} \\ Orientador(a)}
+    \assinatura{\textbf{\examinadorA} \\ Examinador(a) interno(a)}
+    \assinatura{\textbf{\examinadorB} \\ Examinador(a) interno(a)}
+    \assinatura{\textbf{\examinadorC} \\ Examinador(a) externo(a)}
+    \assinatura{\textbf{\examinadorD} \\ Examinador(a) externo(a)}
+
+    \begin{center}
+        \vspace*{0.5cm}
+        {\large\imprimirlocal}
+        \par
+        {\large\imprimirdata}
+        \vspace*{1cm}
+    \end{center}
+\end{folhadeaprovacao}
+
+% ------------------------------------------------------------
+% DEDICATÓRIA (opcional)
+% ------------------------------------------------------------
+\begin{dedicatoria}
+    \vspace*{\fill}
+    \centering
+    \noindent
+    \textit{Dedico este trabalho a \ldots}
+    \vspace*{\fill}
+\end{dedicatoria}
+
+% ------------------------------------------------------------
+% AGRADECIMENTOS (opcional)
+% ------------------------------------------------------------
+\begin{agradecimentos}
+Agradeço ao(à) orientador(a), aos membros da banca examinadora e a todos que contribuíram para a realização deste trabalho.
+
+Se houver financiamento (bolsa CAPES, CNPq etc.), o agradecimento à agência de fomento costuma ser obrigatório; consulte o edital.
+\end{agradecimentos}
+
+% ------------------------------------------------------------
+% EPÍGRAFE (opcional)
+% ------------------------------------------------------------
+\begin{epigrafe}
+    \vspace*{\fill}
+    \begin{flushright}
+        \textit{``Fazer uma tese significa aprender a colocar ordem nas próprias ideias e a organizar os dados.''\\
+        (Umberto Eco)}
+    \end{flushright}
+\end{epigrafe}
+
 
 \begin{resumo}
 \noindent Esta tese propõe uma abordagem integrada envolvendo predição e explicabilidade em \index{Machine Learning}\textit{Machine Learning} aplicada à previsão de \textit{churn} em telecomunicações. A pesquisa desenvolve e valida um \textit{framework} metodológico que combina: (i) um pipeline reprodutível de \index{Ciência de Dados}Ciência de Dados; (ii) seis algoritmos de classificação com otimização de hiperparâmetros; (iii) técnicas de balanceamento para dados desbalanceados (SMOTE, ADASYN, \textit{undersampling}); e (iv) métodos de explicabilidade pós-hoc (SHAP, LIME, PDP). Os experimentos foram conduzidos com dados reais anonimizados de operadoras brasileiras, totalizando 450.000 registros. Os resultados demonstram que o \textit{LightGBM} otimizado alcança AUC-ROC de 0,94, enquanto os valores SHAP revelam que variáveis comportamentais superam variáveis demográficas na predição de \textit{churn}. A tese contribui com: (i) um \textit{framework} metodológico integrado; (ii) \textit{benchmark} público; (iii) análise de explicabilidade inédita; e (iv) repositório aberto e reprodutível.
@@ -144,12 +284,55 @@
 \end{otherlanguage*}
 \newpage
 
+% ============================================================
+% LISTAS E SUMÁRIO (ordem da NBR 14724)
+% ============================================================
+% Lista de ilustrações (figuras e quadros) -- obrigatória se houver
 \pdfbookmark[0]{\listfigurename}{lof}
 \listoffigures*
-\newpage
+\cleardoublepage
+
+\pdfbookmark[0]{\listofquadrosname}{loq}
+\listofquadros*
+\cleardoublepage
+
+% Lista de tabelas -- obrigatória se houver
 \pdfbookmark[0]{\listtablename}{lot}
 \listoftables*
-\newpage
+\cleardoublepage
+
+% Lista de abreviaturas e siglas (opcional). Ordem alfabética;
+% na primeira ocorrência no texto, escreva a forma por extenso
+% seguida da sigla entre parênteses.
+\begin{siglas}
+    \item[ADASYN] \textit{Adaptive Synthetic Sampling}
+    \item[AUC] Área sob a curva (\textit{Area Under the Curve})
+    \item[CCSA] Centro de Ciências Sociais Aplicadas
+    \item[EDA] Análise exploratória de dados (\textit{Exploratory Data Analysis})
+    \item[IA] Inteligência Artificial
+    \item[LGPD] Lei Geral de Proteção de Dados Pessoais
+    \item[LIME] \textit{Local Interpretable Model-agnostic Explanations}
+    \item[PDP] Gráfico de dependência parcial (\textit{Partial Dependence Plot})
+    \item[ROC] Característica de operação do receptor (\textit{Receiver Operating Characteristic})
+    \item[SHAP] \textit{SHapley Additive exPlanations}
+    \item[SMOTE] \textit{Synthetic Minority Over-sampling Technique}
+    \item[UFPB] Universidade Federal da Paraíba
+\end{siglas}
+
+% Lista de símbolos (opcional), na ordem em que aparecem no texto
+\begin{simbolos}
+    \item[{$\mathcal{D}$}] Conjunto de dados de treinamento
+    \item[{$\mathbf{x}_i$}] Vetor de características da $i$-ésima observação
+    \item[{$y_i$}] Rótulo (classe) da $i$-ésima observação
+    \item[{$\mathbb{R}^p$}] Espaço de $p$ características
+    \item[{$\phi_j$}] Valor SHAP da $j$-ésima característica
+\end{simbolos}
+
+% Sumário (obrigatório) -- último elemento pré-textual
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents*
+\cleardoublepage
+
 
 % ============================================================
 % 1. INTRODUÇÃO
@@ -266,6 +449,27 @@ O \index{LightGBM}\textit{LightGBM}~\cite{ke2017lightgbm} destaca-se por eficiê
     \label{fig:importancia}
     \small \textit{Fonte: Elaborado pelo autor (\the\year).}
 \end{figure}
+
+\begin{dica}
+\noindent\textbf{Dica ao autor \textemdash\ Quadro ou Tabela?}
+Pela convenção ABNT/IBGE, \textbf{tabelas} apresentam dados numéricos (bordas laterais abertas), e \textbf{quadros} organizam informações textuais (bordas fechadas). Quadros usam o ambiente \texttt{quadro} definido no preâmbulo e entram na Lista de Quadros.
+\end{dica}
+
+O Quadro~\ref{qua:algoritmos} sintetiza as características qualitativas dos algoritmos discutidos.
+
+\begin{quadro}[htbp]
+\caption{Síntese qualitativa dos algoritmos de classificação.}
+\label{qua:algoritmos}
+\small
+\begin{tabular}{|p{3.2cm}|p{5cm}|p{5cm}|}
+\hline
+\textbf{Algoritmo} & \textbf{Vantagens} & \textbf{Limitações} \\ \hline
+Regressão Logística & Interpretável; coeficientes com leitura direta & Supõe relação linear no \textit{logit} \\ \hline
+\textit{Random Forest} & Robusto a \textit{outliers}; pouco ajuste fino & Modelo grande; menos interpretável \\ \hline
+\textit{LightGBM} & Rápido e preciso em dados tabulares & Sensível a hiperparâmetros \\ \hline
+\end{tabular}
+\fonte{Elaborado pelo autor (\the\year).}
+\end{quadro}
 
 \section{Explicabilidade}
 
@@ -430,20 +634,23 @@ Esta tese propôs \textit{framework} integrado de predição e explicabilidade. 
 (i) Expansão para mais operadoras; (ii) incorporação de \textit{Transformers}~\cite{vaswani2017}; (iii) desenvolvimento de ferramenta de explicabilidade em tempo real; (iv) validação com estudos de caso em operadoras.
 
 % ============================================================
-% ÍNDICE REMISSIVO
+% PÓS-TEXTUAIS (ordem da NBR 14724): referências, glossário,
+% apêndices, anexos e índice
 % ============================================================
-\newpage
-\phantomsection
-\addcontentsline{toc}{chapter}{\indexname}
-\printindex
+\postextual
 
-% ============================================================
-% APÊNDICES
-% ============================================================
-\newpage
-\appendix
-\part*{Apêndices}
-\addcontentsline{toc}{chapter}{Apêndices}
+% ------------------------------------------------------------
+% REFERÊNCIAS (obrigatório)
+% ------------------------------------------------------------
+\bibliographystyle{abntex2-alf}
+\bibliography{referencias}
+
+% ------------------------------------------------------------
+% APÊNDICES (opcional): documentos elaborados pelo autor
+% ------------------------------------------------------------
+\begin{apendicesenv}
+\partapendices
+
 
 \chapter{Organização dos Experimentos}
 
@@ -525,11 +732,30 @@ Média & 0,94 & 0,86 & 0,78 & 0,82 \\
 \textbf{\index{SHAP}SHAP} --- \textit{SHapley Additive exPlanations}. \\
 \textbf{\index{SMOTE}SMOTE} --- \textit{Synthetic Minority Over-sampling Technique}.
 
-% ============================================================
-% REFERÊNCIAS
-% ============================================================
-\newpage
-\bibliographystyle{abntex2-alf}
-\bibliography{referencias}
+\end{apendicesenv}
+
+% ------------------------------------------------------------
+% ANEXOS (opcional): documentos de terceiros
+% ------------------------------------------------------------
+\begin{anexosenv}
+\partanexos
+
+\chapter{Documentação do Conjunto de Dados}
+
+\begin{dica}
+\noindent\textbf{Dica ao autor:} Anexos são documentos \textbf{não elaborados pelo autor} (ex.: dicionário de dados da fonte original, parecer do Comitê de Ética, termos de uso, legislação). Documentos do próprio autor vão nos Apêndices.
+\end{dica}
+
+Insira aqui o documento de terceiros (por exemplo, com \texttt{\textbackslash includepdf}).
+
+\end{anexosenv}
+
+% ------------------------------------------------------------
+% ÍNDICE REMISSIVO (opcional)
+% ------------------------------------------------------------
+\phantompart
+\phantomsection
+\addcontentsline{toc}{chapter}{\indexname}
+\printindex
 
 \end{document}
