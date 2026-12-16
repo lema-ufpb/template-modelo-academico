@@ -19,6 +19,10 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 - Pós-textuais na ordem da NBR 14724 (referências, apêndices, anexos, índice), com `\postextual`, `apendicesenv` e `anexosenv` no lugar de `\appendix` + `\part*`.
 - Links do PDF em preto (`\hypersetup`), sem as caixas coloridas do hyperref.
 
+### Corrigido
+- **Pipeline (scripts 05 e 06):** tabelas e figuras eram gravadas em `tex/<doc>/` em vez de `latex/<doc>/`, então `make latex` não encontrava as figuras geradas por `make pipeline`. Agora vão para `latex/<doc>/tabelas/` e `latex/<doc>/figuras/`, apenas nos documentos que existem em `latex/` (pastas apagadas pelo aluno não são recriadas). As tabelas geradas terminam com quebra de linha (hook `end-of-file-fixer`).
+- **AGENTS.md:** caminhos de saída do pipeline corrigidos para `latex/<doc>/`.
+
 ## [2.1.1] — 2026-08-18
 
 ### Corrigido

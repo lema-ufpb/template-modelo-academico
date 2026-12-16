@@ -24,6 +24,7 @@ coleta = _load("01_coleta_dados.py")
 prep = _load("03_preprocessamento.py")
 treino = _load("04_treinamento_modelo.py")
 aval = _load("05_avaliacao_modelo.py")
+export_eps = _load("06_exportar_figuras_eps.py")
 
 
 class TestPipelineCompleto:
@@ -79,3 +80,41 @@ class TestPipelineCompleto:
             assert mock_savefig.called
 
         assert os.path.exists(os.path.join(dir_met, "metricas_teste.csv"))
+
+
+class TestExportacaoLatex:
+    """Tabelas e figuras vão para latex/<doc>/, só nos documentos que existem."""
+
+    def _projeto(self, tmp_path, monkeypatch):
+        (tmp_path / "latex" / "tcc").mkdir(parents=True)
+        (tmp_path / "latex" / "tese").mkdir(parents=True)
+        monkeypatch.chdir(tmp_path)
+
+    def test_tabelas_vao_para_latex_doc_tabelas(self, tmp_path, monkeypatch):
+        self._projeto(tmp_path, monkeypatch)
+
+        aval._salvar_tabela("conteudo", "tab_x.tex")
+
+        for doc in ("tcc", "tese"):
+            assert (tmp_path / "latex" / doc / "tabelas" / "tab_x.tex").read_text() == "conteudo\n"
+        assert not (tmp_path / "tex").exists()
+
+    def test_tabelas_nao_recriam_documentos_apagados(self, tmp_path, monkeypatch):
+        self._projeto(tmp_path, monkeypatch)
+
+        aval._salvar_tabela("conteudo", "tab_x.tex")
+
+        assert sorted(p.name for p in (tmp_path / "latex").iterdir()) == ["tcc", "tese"]
+
+    def test_figuras_vao_para_latex_doc_figuras(self, tmp_path, monkeypatch):
+        self._projeto(tmp_path, monkeypatch)
+        origem = tmp_path / "origem"
+        origem.mkdir()
+        (origem / "fig.eps").write_text("%!PS")
+
+        export_eps._distribuir_para_docs("fig.eps", str(origem))
+
+        for doc in ("tcc", "tese"):
+            assert (tmp_path / "latex" / doc / "figuras" / "fig.eps").exists()
+        assert not (tmp_path / "tex").exists()
+        assert sorted(p.name for p in (tmp_path / "latex").iterdir()) == ["tcc", "tese"]

@@ -20,10 +20,10 @@ Fluxos de I/O padrão:
 2. `02_analise_exploratoria.py` consome brutos e salva em `resultados/figuras/` e `resultados/metricas/`.
 3. `03_preprocessamento.py` consome brutos e salva dados limpos (treino, teste) em `dados/processados/`.
 4. `04_treinamento_modelo.py` consome treino e salva `.joblib` em `modelos/`.
-5. `05_avaliacao_modelo.py` carrega modelos e teste, salva métricas em `resultados/`, tabelas `.tex` em `tex/<doc>/tabelas/` e figuras (`.png`).
-6. `06_exportar_figuras_eps.py` converte automaticamente `.png` para `.eps` e as distribui para as pastas `tex/<doc>/figuras/`.
+5. `05_avaliacao_modelo.py` carrega modelos e teste, salva métricas em `resultados/`, tabelas `.tex` em `latex/<doc>/tabelas/` e figuras (`.png`).
+6. `06_exportar_figuras_eps.py` converte automaticamente `.png` para `.eps` e as distribui para as pastas `latex/<doc>/figuras/`.
 
-**Regra Crítica:** Nenhum script pode criar subdiretórios ou modificar a estrutura base, a não ser as saídas esperadas nas pastas de `dados/`, `modelos/`, `resultados/` e as exportações no diretório `tex/`.
+**Regra Crítica:** Nenhum script pode criar subdiretórios ou modificar a estrutura base, a não ser as saídas esperadas nas pastas de `dados/`, `modelos/`, `resultados/` e as exportações em `latex/<doc>/tabelas/` e `latex/<doc>/figuras/` (apenas para os documentos que existem em `latex/`).
 
 ## 3. Testes (`tests/`)
 Os testes são implementados utilizando `pytest` e estruturados estritamente em **3 camadas** de integração:
