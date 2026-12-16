@@ -70,6 +70,7 @@ CAMINHO_BRUTO = os.path.join("dados", "brutos", "dataset_clientes.csv")
 DIR_MODELOS = "modelos"
 DIR_FIGURAS = os.path.join("resultados", "figuras")
 DIR_METRICAS = os.path.join("resultados", "metricas")
+DIR_LATEX = "latex"
 DOC_TYPES = ["tcc_artigo", "tcc", "artigo", "dissertacao", "tese", "livro", "relatorio", "projeto"]
 
 plt.rcParams.update({"figure.dpi": 150, "font.size": 11})
@@ -184,14 +185,20 @@ def plotar_importancia_features(modelos: dict, X):
     print(f"✓ Importância de features salva em: {caminho}")
 
 
+def docs_disponiveis() -> list[str]:
+    """Tipos de documento cuja pasta existe em latex/ (os apagados pelo aluno são ignorados)."""
+    return [doc for doc in DOC_TYPES if os.path.isdir(os.path.join(DIR_LATEX, doc))]
+
+
 def _salvar_tabela(conteudo: str, nome: str):
-    """Salva conteúdo LaTeX em todos os diretórios de documento."""
-    for doc in DOC_TYPES:
-        dirpath = os.path.join("tex", doc, "tabelas")
+    """Salva conteúdo LaTeX em latex/<doc>/tabelas/ de cada documento existente."""
+    for doc in docs_disponiveis():
+        dirpath = os.path.join(DIR_LATEX, doc, "tabelas")
         os.makedirs(dirpath, exist_ok=True)
         caminho = os.path.join(dirpath, nome)
         with open(caminho, "w", encoding="utf-8") as f:
-            f.write(conteudo)
+            # termina com quebra de linha, como exige o hook end-of-file-fixer
+            f.write(conteudo.rstrip("\n") + "\n")
 
 
 def gerar_tabela_latex_modelos(df_metricas: pd.DataFrame) -> str:

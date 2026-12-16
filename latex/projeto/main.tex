@@ -40,6 +40,8 @@
 % Citações ABNT
 \usepackage[alf]{abntex2cite}
 \usepackage{hyperref}
+% Links clicáveis no PDF, mas impressos em preto (sem caixas coloridas)
+\hypersetup{colorlinks=true, linkcolor=black, citecolor=black, filecolor=black, urlcolor=black}
 \usepackage{csquotes}
 
 % Ambiente para dicas pedagógicas
@@ -134,6 +136,30 @@
 
 \pretextual
 \maketitle
+\newpage
+
+% ============================================================
+% LISTAS E SUMÁRIO
+% ============================================================
+% Listas de ilustrações e de tabelas: obrigatórias se houver
+\pdfbookmark[0]{\listfigurename}{lof}
+\listoffigures*
+
+\pdfbookmark[0]{\listtablename}{lot}
+\listoftables*
+
+% Lista de abreviaturas e siglas (opcional), em ordem alfabética
+\begin{siglas}
+    \item[AUC] Área sob a curva (\textit{Area Under the Curve})
+    \item[CCSA] Centro de Ciências Sociais Aplicadas
+    \item[IA] Inteligência Artificial
+    \item[ROC] Característica de operação do receptor (\textit{Receiver Operating Characteristic})
+    \item[UFPB] Universidade Federal da Paraíba
+\end{siglas}
+
+% Sumário (obrigatório)
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents*
 \newpage
 
 % ============================================================
@@ -336,6 +362,7 @@ Este projeto de pesquisa propõe uma abordagem sistematizada e reprodutível par
 % ============================================================
 % REFERÊNCIAS
 % ============================================================
+\postextual
 \bibliographystyle{abntex2-alf}
 \bibliography{referencias}
 

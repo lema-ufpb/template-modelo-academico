@@ -51,6 +51,7 @@ notebooks/.ipynb_checkpoints/
 *.toc
 *.lot
 *.lof
+*.loq
 *.fdb_latexmk
 *.fls
 *.synctex.gz

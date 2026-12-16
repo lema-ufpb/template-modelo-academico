@@ -43,13 +43,19 @@ from matplotlib.image import imread
 
 # ── Configurações ──────────────────────────────────────────────
 DIR_FIGURAS_PNG = os.path.join("resultados", "figuras")
+DIR_LATEX = "latex"
 DOC_TYPES = ["tcc_artigo", "tcc", "artigo", "dissertacao", "tese", "livro", "relatorio", "projeto"]
 
 
+def docs_disponiveis() -> list[str]:
+    """Tipos de documento cuja pasta existe em latex/ (os apagados pelo aluno são ignorados)."""
+    return [doc for doc in DOC_TYPES if os.path.isdir(os.path.join(DIR_LATEX, doc))]
+
+
 def _distribuir_para_docs(nome_arquivo: str, dir_origem: str):
-    """Copia um arquivo EPS para cada diretório latex/<doc>/figuras/."""
-    for doc in DOC_TYPES:
-        dir_destino = os.path.join("tex", doc, "figuras")
+    """Copia um arquivo EPS para latex/<doc>/figuras/ de cada documento existente."""
+    for doc in docs_disponiveis():
+        dir_destino = os.path.join(DIR_LATEX, doc, "figuras")
         os.makedirs(dir_destino, exist_ok=True)
         shutil.copy2(
             os.path.join(dir_origem, nome_arquivo),
@@ -134,8 +140,8 @@ def main():
     print("06 — Exportação de Figuras em Formato EPS")
     print("=" * 60)
 
-    for doc in DOC_TYPES:
-        os.makedirs(os.path.join("tex", doc, "figuras"), exist_ok=True)
+    for doc in docs_disponiveis():
+        os.makedirs(os.path.join(DIR_LATEX, doc, "figuras"), exist_ok=True)
 
     # Gerar diagrama de pipeline
     print("\nGerando diagrama do pipeline metodológico:")
